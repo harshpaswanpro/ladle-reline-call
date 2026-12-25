@@ -1,35 +1,33 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>One more heat?</title>
-<meta name="description" content="Two steel ladles in 3D wear down heat by heat. One is relined after a fixed count. One is relined from camera readings and a forecast.">
-<style>
-:root{--ink:#1e2a2e;--soft:#53646a;--a:#a34425;--b:#156069}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#34464c;color:var(--ink);font:16px/1.45 "Gill Sans","Gill Sans MT",Calibri,"Trebuchet MS",sans-serif}
-#stage{position:fixed;inset:0 0 0 400px}#gl{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
-main{position:fixed;inset:0 auto 0 0;width:400px;overflow:auto;background:#f7f8f6;padding:22px 26px 28px}h1{font-size:30px;line-height:1.1;margin:0 0 10px;text-wrap:balance}h2{font-size:18px;margin:20px 0 4px}p{margin:0 0 10px}.soft{color:var(--soft);font-size:15px}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th{font-size:14px;text-align:right;vertical-align:bottom;padding:4px 0 6px 10px;line-height:1.2}th:first-child,td:first-child{text-align:left;padding-left:0}td{padding:6px 0 6px 10px;text-align:right;border-top:1px solid #d6dedd}tr.on td{font-weight:700}tr.a td{color:var(--a)}tr.b td{color:var(--b)}td:nth-child(2){font-size:20px}
-button,select{font:inherit;font-weight:700;border:0;border-radius:4px;min-height:44px;padding:8px 14px;background:#f7f8f6;color:var(--ink);cursor:pointer}select{width:100%;border:1px solid #9fb0b2;background:#fff;font-weight:400}button:hover{background:#dde6e5}.go{background:var(--ink);color:#fff}.go:hover{background:#3d5057}:focus-visible{outline:3px solid #2f7fd0;outline-offset:2px}
-label.r{display:grid;grid-template-columns:1fr auto;margin-top:12px}label.r input{grid-column:1/-1;width:100%;height:30px;margin:0;accent-color:var(--ink)}
-#flat{padding:24px;color:#fff}#flat img{width:100%;border-radius:4px}#heads{position:absolute;top:14px;left:14px;right:14px;display:grid;grid-template-columns:1fr 1fr;gap:12px;pointer-events:none}#heads div{padding:9px 14px;border-radius:4px;color:#fff}#ha{background:var(--a)}#hb{background:var(--b)}#heads b{display:block;font-size:18px;line-height:1.2}#heads span{font-size:16px;font-variant-numeric:tabular-nums}
-#key{position:absolute;left:14px;bottom:86px;color:#fff;font-size:15px;pointer-events:none}#key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin:0 7px 0 0;vertical-align:-1px}#key span{margin-right:16px;white-space:nowrap}
-#over{position:absolute;left:14px;right:14px;bottom:16px;display:flex;gap:10px;align-items:center}#over label{flex:1;max-width:380px;background:#f7f8f6;border-radius:4px;padding:4px 14px 2px;margin:0}#over label input{height:22px}
-details{margin-top:14px}summary{font-weight:700;cursor:pointer;min-height:32px}a{color:#17568c}
-@media(max-width:760px){#stage{position:relative;inset:auto;height:66vh}#stage:has(#flat:not([hidden])){height:auto}main{position:static;width:auto}#heads{top:8px;left:8px;right:8px;gap:8px}#heads div{padding:6px 10px}#heads b{font-size:15px}#heads span{font-size:14px}#over{left:8px;right:8px;bottom:8px;gap:6px}#over button{padding:8px 10px}#key{left:10px;bottom:72px;font-size:13px}#key span{margin-right:8px}}
+<meta name="description" content="A steel ladle wears thinner with every batch. Read the camera, then decide: one more heat, or new bricks?">
+<style>/*BASE*/
+:root{--back:#0b0808;--text:#fbeee2;--veil:#0b0808;--hot:#ff7a26;--ink:#1a0d06}h1,h2{font-weight:700;line-height:.86;text-transform:none}
+button{border:0;border-radius:3px;background:rgba(84,62,52,.92);color:var(--text);padding:13px 22px}button:hover{background:#7a594a}button.go{background:var(--hot);color:var(--ink)}button.go:hover{background:#ff9a55}button:disabled{opacity:.4}:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#top{position:fixed;top:16px;right:clamp(12px,3vw,36px);display:flex;gap:6px;z-index:3}#top button{min-height:42px;padding:8px 15px;font-size:15px}#top [aria-pressed=true]{background:var(--hot);color:var(--ink)}
+#fade{position:fixed;inset:auto 0 0;height:48vh;background:linear-gradient(transparent,rgba(11,8,8,.94) 82%);pointer-events:none}
+#intro{position:fixed;left:clamp(16px,4vw,60px);bottom:clamp(20px,6vh,60px);max-width:560px;display:grid;gap:18px}#intro h1{font-size:clamp(84px,11vw,168px)}#intro p{font-size:19px}
+#heat{position:fixed;left:clamp(14px,4vw,60px);top:clamp(14px,4vh,34px);display:grid}#heat b{font:700 clamp(96px,13vw,200px)/.78 Head,sans-serif;font-variant-numeric:tabular-nums;color:var(--hot)}#heat span{font:700 clamp(24px,2.4vw,36px)/1 Head,sans-serif}
+#play{position:fixed;left:0;right:0;bottom:0;padding:0 clamp(14px,4vw,60px) clamp(14px,3.4vh,34px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 40px;align-items:end}#play h2{font-size:clamp(36px,4vw,60px)}#play p{max-width:44em;margin-top:9px;font-size:18px}#play .row{justify-content:flex-end}#play .row button{font-size:18px;min-height:54px}
+#cmp{position:fixed;left:0;right:0;bottom:0;padding:0 clamp(12px,3vw,44px) clamp(14px,2.6vh,26px);display:grid;gap:13px}#tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#tabs button{text-align:left;padding:12px 17px;display:grid;gap:2px;background:rgba(48,36,31,.94)}#tabs button:hover{background:#5c463b}#tabs button[aria-pressed=true]{background:var(--hot);color:var(--ink)}#tabs b{font:700 46px/1 Head}#tabs span{font-size:15px;font-weight:500}.two{display:flex;justify-content:space-between;align-items:center;gap:10px 34px;flex-wrap:wrap}#say{flex:1 1 340px;max-width:46em}#knobs{display:flex;gap:8px 24px;flex-wrap:wrap}#knobs div{display:flex;gap:8px;align-items:center}#knobs div button{min-width:42px;min-height:40px;padding:0}#knobs b{min-width:3.3em;text-align:center;font-variant-numeric:tabular-nums}
+.tag{font:700 27px/1 Head,sans-serif;color:#fff;background:rgba(11,8,8,.8);border-radius:3px;padding:5px 9px;font-variant-numeric:tabular-nums;white-space:nowrap}.tag.low{background:#fff;color:#b51d00}.tag.none{opacity:.6;font-size:19px}.tag.bad{background:#ff2a0a}.tag.name{font:600 15px/1.2 Body}
+dialog{background:#251a16;color:var(--text);border-radius:4px}dialog::backdrop{background:rgba(5,3,3,.8)}dialog h2{font-size:56px;margin-bottom:14px}dialog h3{font-size:25px}dialog button{margin-top:18px}a{color:#ffab70}
+@media(max-width:820px){#heat b{font-size:72px}#heat span{font-size:20px}#intro p{font-size:17px}#play{grid-template-columns:1fr;gap:12px}#play p{font-size:16px;margin-top:5px}#play .row{justify-content:flex-start}#play .row button{font-size:16px;min-height:48px;padding:10px 16px}#tabs{grid-template-columns:1fr 1fr}#tabs button{padding:8px 12px}#tabs b{font-size:33px}#tabs span{font-size:13.5px}#say{font-size:15px;flex-basis:100%}#knobs{width:100%}#knobs div{width:100%;justify-content:space-between}.tag{font-size:19px;padding:3px 6px}.tag.none{font-size:14px}.tag.name{font-size:12.5px}}
 </style></head><body>
-<div id="stage"><canvas id="gl" tabindex="0" aria-label="Two steel ladles seen from above, side by side. The ring of bricks inside each gets thinner with every heat, and turns red close to the safe limit. White dots show what the camera read. The panel gives the same results as a table."></canvas>
-<div id="flat" hidden><p>This browser cannot show the 3D view, so here is a picture. The table and controls still work.</p><img alt="Two ladles from above. The left one was relined with a thick lining still in place. The right one ran longer and its bricks are thin."></div>
-<div id="heads"><div id="ha"><b id="na"></b><span id="sa"></span></div><div id="hb"><b>Readings and forecast</b><span id="sb"></span></div></div>
-<div id="key"><span><i style="background:#fff"></i>camera reading</span><span><i style="background:#ff5a36"></i>safe limit</span></div>
-<div id="over"><button class="go" id="play">Pause</button><label class="r" for="clock"><span>Heats of steel</span><b id="now"></b><input id="clock" type="range" min="0" max="96" step="0.1"></label><button id="next">Next lining</button></div></div>
-<main><h1>Can this ladle take one more heat?</h1>
-<p class="soft">Each batch of steel (a heat) wears the bricks inside the ladle. Stop early and good brick is thrown away. Stop late and steel can break through. Both ladles here get the same steel.</p>
-<table aria-live="polite"><thead><tr><th>When to reline</th><th>Heats per lining</th><th>Ended too thin</th></tr></thead><tbody id="tb"></tbody></table>
-<p id="say" style="margin-top:12px"></p>
-<h2>Compare on the left</h2>
-<select id="rule" aria-label="Rule for the left ladle"><option value="0">Count the heats</option><option value="1">Latest camera reading</option><option value="2">Middle of the last five readings</option></select>
-<h2>Make the camera's job harder</h2>
-<label class="r" for="noise">Typical error of a reading <b id="nv"></b><input id="noise" type="range" min="1" max="20" step="1"></label>
-<label class="r" for="missed">Heats with no picture (dust) <b id="mv"></b><input id="missed" type="range" min="0" max="60" step="5"></label>
-<label class="r" for="skull">Spots hidden by stuck slag <b id="kv"></b><input id="skull" type="range" min="0" max="30" step="2"></label>
-<details><summary>How it works</summary><p class="soft">Every rule is set on 1,000 linings so that about 1 in 100 ends below the safe limit of 50 mm, then tested on 1,000 others. That makes it a fair race: same risk, who gets more heats?</p><p class="soft">The forecast learns from 300 old linings how much brick a heat costs, using treatment time, temperature and iron oxide in the slag. It then corrects itself with each reading (a Kalman filter). Bricks do not grow back, so a reading that is suddenly much thicker is treated as stuck slag and ignored.</p></details>
-<details><summary>What is made up</summary><p class="soft">The ladles, wear, camera errors and limit are all simulated. I had no plant or company data. Wear per heat was set near a <a href="https://link.springer.com/article/10.1007/BF01406881">published range of 1.3 to 3.6 mm</a>. Real ladles also fail at the bottom, the plug and the slide gate, which are not here. Not for use in a plant. <a href="https://github.com/harshpaswanpro/ladle-reline-call">See the method and code</a>.</p><p class="soft">A practice project by Harsh Paswan, not connected to any company.</p></details></main>
-<!--APP--></body></html>
+<canvas id="gl" tabindex="0" aria-label="A dark steel plant. An empty ladle lies on its side, its bricks still glowing. All readings are in the text."></canvas><img id="flat" alt="A glowing steel ladle on its side in a dark hall." hidden>
+<div id="fade"></div><div id="hots"></div><div id="heat" hidden><span>Heat</span><b id="hn"></b></div><div id="top"><button id="sound" aria-pressed="false">Sound</button><button id="about">How it works</button></div>
+<section id="intro"><h1>One more heat?</h1><p>This ladle carries liquid steel at about 1,600 °C. Every batch, or heat, wears its bricks thinner. Stop early and you waste good brick. Stop late and steel can break through.</p><div class="row"><button class="go" id="start">Take the shift</button><button id="skip">Compare four rules</button></div></section>
+<section id="play" hidden><div aria-live="polite"><h2 id="who"></h2><p id="msg"></p></div><div class="row" id="acts"></div></section>
+<section id="cmp" hidden><div id="tabs" role="group" aria-label="Rules for taking a ladle out"></div><div class="two"><p id="say" aria-live="polite"></p><div id="knobs"></div></div></section>
+<div id="veil"></div>
+<dialog id="info"><h2>How it works</h2>
+<p>A new lining is 180 mm thick. In this model it is safe down to 50 mm. After each heat a camera measures 12 parts of the wall.</p>
+<h3>Why the camera can be wrong</h3><p>Dust hides some pictures. Each reading is off by about 7 mm. Slag can stick to the wall and make a thin part look thick.</p>
+<h3>The forecast</h3><p>A linear regression learns from 300 old linings how fast bricks wear, from treatment time, temperature and slag. A Kalman filter then corrects that forecast with every new reading.</p>
+<h3>The four rules</h3><p>Each rule is set so that about 1 lining in 100 ends below 50 mm, then tested on 1,000 new simulated linings.</p>
+<h3>What is not real</h3><p>All linings are simulated. Not for use in a plant.</p>
+<p><a href="https://github.com/harshpaswanpro/ladle-reline-call">Code, tests and results</a>. A practice project by Harsh Paswan. Not connected to any company.</p>
+<button id="shut">Close</button></dialog>
+<!--APP-->
+</body></html>

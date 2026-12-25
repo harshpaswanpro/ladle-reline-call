@@ -1,10 +1,16 @@
 # One more heat?
 
-When should a steel plant take a ladle out and replace its bricks? Two 3D ladles carry the same steel. One comes out after a fixed number of heats (batches of steel). The other uses camera readings and a forecast.
+When should a steel plant take a ladle out and replace its bricks? You stand in a 3D steel plant in front of a glowing ladle, read the camera after every heat (batch of steel), and make the call.
 
 **[Open the ladles](https://harshpaswanpro.github.io/ladle-reline-call/)**
 
-![Two ladles from above. The left one came out early. The right one ran longer.](assets/ladles.png)
+![A glowing ladle on its side in a dark steel plant](assets/hall.jpg)
+
+**Take one shift.** The numbers around the mouth are what the camera saw, and they can be wrong. Choose one more heat or new bricks. When you stop, the ladle cools down and shows the real bricks. Then compare four rules on 1,000 linings.
+
+![Camera readings in mm around the mouth of the ladle](assets/play.jpg)
+![The real bricks after you stop](assets/bricks.jpg)
+![Each glowing slab is one heat](assets/compare.jpg)
 
 ## The problem
 
