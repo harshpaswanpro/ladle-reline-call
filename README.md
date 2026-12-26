@@ -54,3 +54,5 @@ npm install && npm run build
 Everything is simulated (`config.yml`). I had no plant or company data. Wear per heat was set near a [published range of 1.3 to 3.6 mm](https://link.springer.com/article/10.1007/BF01406881). The forecast has an advantage here, because the made-up wear follows the kind of formula it learns. Real ladles also fail at the bottom, the plug and the slide gate, which are left out. The 1 in 100 risk is for comparing rules and is not a safety standard. Not for use in a plant.
 
 A practice project by Harsh Paswan. Not connected to any company.
+
+**[See all my projects](https://harshpaswanpro.github.io/)** in one room.
