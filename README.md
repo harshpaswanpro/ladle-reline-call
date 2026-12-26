@@ -1,5 +1,7 @@
 # One more heat?
 
+> **When does a steel ladle need new bricks?** A camera and a forecast give 56 heats a lining. Counting heats gives 43.
+
 When should a steel plant take a ladle out and replace its bricks? You stand in a 3D steel plant in front of a glowing ladle, read the camera after every heat (batch of steel), and make the call.
 
 **[Open the ladles](https://harshpaswanpro.github.io/ladle-reline-call/)**
